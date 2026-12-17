@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "kpi_4",
+  "position": {
+    "x": 1022.4,
+    "y": 148,
+    "z": 9000,
+    "height": 92,
+    "width": 233.6,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Top 1% Customer Revenue Share"
+                }
+              },
+              "queryRef": "Sales.Top 1% Customer Revenue Share",
+              "nativeQueryRef": "Top 1% Customer Revenue Share",
+              "displayName": "Share from top 1% of customers"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

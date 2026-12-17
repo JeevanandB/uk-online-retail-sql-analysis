@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "kpi_3",
+  "position": {
+    "x": 772.8,
+    "y": 148,
+    "z": 8000,
+    "height": 92,
+    "width": 233.6,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Returning Customer Revenue %"
+                }
+              },
+              "queryRef": "Sales.Returning Customer Revenue %",
+              "nativeQueryRef": "Returning Customer Revenue %",
+              "displayName": "Share from returning customers"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -4,26 +4,32 @@ table Sales
 	/// Quantity x unit price on cleaned merchandise lines, before returns.
 	measure Revenue = SUM ( Sales[Line Revenue] )
 		formatString: £#,0
+		displayFolder: Sales
 
 	/// Number of distinct invoices.
 	measure Orders = DISTINCTCOUNT ( Sales[Invoice No] )
 		formatString: #,0
+		displayFolder: Sales
 
 	/// Distinct known customers (sales without a Customer ID are not counted).
 	measure Customers = DISTINCTCOUNTNOBLANK ( Sales[Customer Key] )
 		formatString: #,0
+		displayFolder: Customers
 
 	/// Revenue divided by orders.
 	measure 'Average Order Value' = DIVIDE ( [Revenue], [Orders] )
 		formatString: £#,0.00
+		displayFolder: Sales
 
 	/// Units sold.
 	measure 'Units Sold' = SUM ( Sales[Quantity] )
 		formatString: #,0
+		displayFolder: Sales
 
 	/// Revenue in the previous calendar month.
 	measure 'Revenue Previous Month' = CALCULATE ( [Revenue], DATEADD ( 'Date'[Date], -1, MONTH ) )
 		formatString: £#,0
+		displayFolder: Sales
 
 	/// Month-on-month revenue growth.
 	measure 'Revenue MoM %' =
@@ -32,6 +38,7 @@ table Sales
 			RETURN
 			    DIVIDE ( CurrentRevenue - PreviousRevenue, PreviousRevenue )
 		formatString: 0.0%
+		displayFolder: Sales
 
 	/// Customers in the cohort (those buying in their first purchase month). Use with Customer[Cohort Month] on rows.
 	measure 'Cohort Size' =
@@ -41,10 +48,12 @@ table Sales
 			    Sales[Months Since First Purchase] = 0
 			)
 		formatString: #,0
+		displayFolder: Retention
 
 	/// Share of the cohort buying in the given month since first purchase.
 	measure 'Retention %' = DIVIDE ( [Customers], [Cohort Size] )
 		formatString: 0.0%
+		displayFolder: Retention
 
 	/// Share of revenue from known customers (used in the RFM segment table).
 	measure '% of Customer Revenue' =
@@ -53,6 +62,102 @@ table Sales
 			    CALCULATE ( [Revenue], REMOVEFILTERS ( Customer ), NOT ISBLANK ( Sales[Customer Key] ) )
 			)
 		formatString: 0.0%
+		displayFolder: Customers
+
+	/// Distinct products with at least one sale.
+	measure 'Products Sold' = DISTINCTCOUNT ( Sales[Product Key] )
+		formatString: #,0
+		displayFolder: Products
+
+	/// Share of revenue from the best-selling 20% of products in the current filter (SQL Q2).
+	measure 'Top 20% Product Revenue Share' =
+			VAR ProductCount = DISTINCTCOUNT ( Sales[Product Key] )
+			VAR ItemsToKeep = ROUND ( ProductCount * 0.2, 0 )
+			VAR TopProducts = TOPN ( ItemsToKeep, VALUES ( Sales[Product Key] ), [Revenue] )
+			RETURN
+			    DIVIDE ( CALCULATE ( [Revenue], TopProducts ), [Revenue] )
+		formatString: 0.0%
+		displayFolder: Products
+
+	/// Revenue from sales with a Customer ID.
+	measure 'Known Customer Revenue' = CALCULATE ( [Revenue], NOT ISBLANK ( Sales[Customer Key] ) )
+		formatString: £#,0
+		displayFolder: Customers
+
+	/// Known-customer revenue divided by customers.
+	measure 'Revenue per Customer' = DIVIDE ( [Known Customer Revenue], [Customers] )
+		formatString: £#,0
+		displayFolder: Customers
+
+	/// Customers buying in their first purchase month.
+	measure 'New Customers' = CALCULATE ( [Customers], Sales[Months Since First Purchase] = 0 )
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Customers buying in a month after their first purchase month.
+	measure 'Returning Customers' = CALCULATE ( [Customers], Sales[Months Since First Purchase] > 0 )
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Share of known-customer revenue from returning customers (SQL Q4).
+	measure 'Returning Customer Revenue %' =
+			DIVIDE (
+			    CALCULATE ( [Revenue], Sales[Months Since First Purchase] > 0 ),
+			    [Known Customer Revenue]
+			)
+		formatString: 0.0%
+		displayFolder: Customers
+
+	/// Share of known-customer revenue from the top 1% of customers by spend (SQL Q10).
+	measure 'Top 1% Customer Revenue Share' =
+			VAR CustomerKeys = CALCULATETABLE ( VALUES ( Sales[Customer Key] ), NOT ISBLANK ( Sales[Customer Key] ) )
+			VAR ItemsToKeep = ROUNDUP ( COUNTROWS ( CustomerKeys ) * 0.01, 0 )
+			VAR TopCustomers = TOPN ( ItemsToKeep, CustomerKeys, [Revenue] )
+			RETURN
+			    DIVIDE ( CALCULATE ( [Revenue], TopCustomers ), [Known Customer Revenue] )
+		formatString: 0.0%
+		displayFolder: Customers
+
+	/// Retention for the selected months since first purchase, over cohorts from Jan 2010 whose month falls by Nov 2011 (same rule as SQL Q5).
+	measure 'Cohort Retention %' =
+			VAR MonthsSince = SELECTEDVALUE ( Sales[Months Since First Purchase] )
+			VAR EligibleCohorts =
+			    FILTER (
+			        ALL ( Customer[Cohort Month] ),
+			        Customer[Cohort Month] > DATE ( 2009, 12, 1 )
+			            && EDATE ( Customer[Cohort Month], MonthsSince ) <= DATE ( 2011, 11, 1 )
+			    )
+			VAR ActiveCustomers = CALCULATE ( [Customers], EligibleCohorts, REMOVEFILTERS ( 'Date' ) )
+			VAR CohortCustomers = CALCULATE ( [Cohort Size], EligibleCohorts )
+			RETURN
+			    IF ( NOT ISBLANK ( MonthsSince ), DIVIDE ( ActiveCustomers, CohortCustomers ) )
+		formatString: 0.0%
+		displayFolder: Retention
+
+	/// Cohort retention one month after first purchase.
+	measure 'Month 1 Retention' = CALCULATE ( [Cohort Retention %], Sales[Months Since First Purchase] = 1 )
+		formatString: 0.0%
+		displayFolder: Retention
+
+	/// Cohort retention three months after first purchase.
+	measure 'Month 3 Retention' = CALCULATE ( [Cohort Retention %], Sales[Months Since First Purchase] = 3 )
+		formatString: 0.0%
+		displayFolder: Retention
+
+	/// Cohort retention six months after first purchase.
+	measure 'Month 6 Retention' = CALCULATE ( [Cohort Retention %], Sales[Months Since First Purchase] = 6 )
+		formatString: 0.0%
+		displayFolder: Retention
+
+	/// Cohort retention twelve months after first purchase.
+	measure 'Month 12 Retention' = CALCULATE ( [Cohort Retention %], Sales[Months Since First Purchase] = 12 )
+		formatString: 0.0%
+		displayFolder: Retention
+
+	/// Share of revenue from countries other than the UK.
+	measure 'International Revenue %' = DIVIDE ( CALCULATE ( [Revenue], Country[Is UK] = FALSE () ), CALCULATE ( [Revenue], REMOVEFILTERS ( Country ) ) )
+		formatString: 0.0%
+		displayFolder: Sales
 
 	column 'Invoice No'
 		dataType: string

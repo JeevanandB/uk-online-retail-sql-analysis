@@ -3,11 +3,11 @@
   "name": "cohort_heatmap",
   "position": {
     "x": 24,
-    "y": 72,
-    "z": 1,
-    "height": 624,
-    "width": 1232,
-    "tabOrder": 1
+    "y": 256,
+    "z": 7000,
+    "height": 448,
+    "width": 808,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -28,25 +28,7 @@
               },
               "queryRef": "Customer.Cohort Month",
               "nativeQueryRef": "Cohort Month",
-              "active": true
-            }
-          ]
-        },
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Sales"
-                    }
-                  },
-                  "Property": "Retention %"
-                }
-              },
-              "queryRef": "Sales.Retention %",
-              "nativeQueryRef": "Retention %"
+              "displayName": "Cohort"
             }
           ]
         },
@@ -65,27 +47,30 @@
               },
               "queryRef": "Sales.Months Since First Purchase",
               "nativeQueryRef": "Months Since First Purchase",
-              "active": true
+              "displayName": "Months since first purchase"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Retention %"
+                }
+              },
+              "queryRef": "Sales.Retention %",
+              "nativeQueryRef": "Retention %",
+              "displayName": "Retention"
             }
           ]
         }
       }
-    },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Retention % by cohort month and months since first purchase'"
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "objects": {
       "values": [
@@ -111,7 +96,7 @@
                           "min": {
                             "color": {
                               "Literal": {
-                                "Value": "'#F4F9FF'"
+                                "Value": "'#EEF5FD'"
                               }
                             }
                           },
@@ -169,7 +154,30 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Retention heatmap: share of each cohort buying in month n'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
@@ -190,7 +198,7 @@
           "Version": 2,
           "From": [
             {
-              "Name": "s",
+              "Name": "a",
               "Entity": "Sales",
               "Type": 0
             }
@@ -204,7 +212,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Source": "s"
+                            "Source": "a"
                           }
                         },
                         "Property": "Months Since First Purchase"

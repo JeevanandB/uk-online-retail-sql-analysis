@@ -4,10 +4,12 @@ table Returns
 	/// Value of genuine returns (order-entry corrections excluded).
 	measure 'Returned Value' = CALCULATE ( SUM ( Returns[Return Value] ), Returns[Is Order Correction] = FALSE () )
 		formatString: £#,0
+		displayFolder: Returns
 
 	/// Returned value as a share of revenue.
 	measure 'Return Rate' = DIVIDE ( [Returned Value], [Revenue] )
 		formatString: 0.00%
+		displayFolder: Returns
 
 	column 'Invoice No'
 		dataType: string

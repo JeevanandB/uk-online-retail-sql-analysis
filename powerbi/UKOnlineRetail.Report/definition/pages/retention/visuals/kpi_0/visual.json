@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "kpi_0",
+  "position": {
+    "x": 24.0,
+    "y": 148,
+    "z": 3000,
+    "height": 92,
+    "width": 296.0,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Month 1 Retention"
+                }
+              },
+              "queryRef": "Sales.Month 1 Retention",
+              "nativeQueryRef": "Month 1 Retention",
+              "displayName": "Buy again 1 month later"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

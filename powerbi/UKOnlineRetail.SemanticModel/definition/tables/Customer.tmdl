@@ -21,7 +21,7 @@ table Customer
 	/// Month of the customer's first purchase.
 	column 'Cohort Month'
 		dataType: dateTime
-		formatString: yyyy-mm
+		formatString: mmm yyyy
 		summarizeBy: none
 		sourceColumn: first_purchase_month
 

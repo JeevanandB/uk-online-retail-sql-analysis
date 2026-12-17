@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "kpi_3",
   "position": {
-    "x": 768,
-    "y": 72,
-    "z": 4,
-    "height": 110,
-    "width": 236,
-    "tabOrder": 4
+    "x": 772.8,
+    "y": 148,
+    "z": 8000,
+    "height": 92,
+    "width": 233.6,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "card",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Sales.Average Order Value",
-              "nativeQueryRef": "Average Order Value"
+              "nativeQueryRef": "Average Order Value",
+              "displayName": "Average order value"
             }
           ]
         }

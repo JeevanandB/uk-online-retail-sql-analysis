@@ -65,6 +65,18 @@ table Date
 		summarizeBy: none
 		sourceColumn: is_weekend
 
+	/// Trading year, December to November, as used in SQL Q1.
+	column 'Trading Year No' = YEAR ( 'Date'[Date] ) + IF ( MONTH ( 'Date'[Date] ) = 12, 1, 0 )
+		dataType: int64
+		isHidden
+		summarizeBy: none
+
+	/// Trading year label: Dec to Nov; Dec 2011 holds 1 to 9 Dec only.
+	column 'Trading Year' = SWITCH ( 'Date'[Trading Year No], 2010, "Dec 2009 - Nov 2010", 2011, "Dec 2010 - Nov 2011", "Dec 2011 (1-9 Dec)" )
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Trading Year No'
+
 	partition Date = m
 		mode: import
 		source =

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "rfm_table",
   "position": {
-    "x": 800,
-    "y": 196,
-    "z": 7,
-    "height": 500,
-    "width": 456,
-    "tabOrder": 7
+    "x": 24,
+    "y": 472,
+    "z": 12000,
+    "height": 232,
+    "width": 520,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -28,7 +28,7 @@
               },
               "queryRef": "Customer.RFM Segment",
               "nativeQueryRef": "RFM Segment",
-              "active": true
+              "displayName": "Segment"
             }
           ]
         },
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "Sales.Customers",
-              "nativeQueryRef": "Customers"
+              "nativeQueryRef": "Customers",
+              "displayName": "Customers"
             },
             {
               "field": {
@@ -56,11 +57,12 @@
                       "Entity": "Sales"
                     }
                   },
-                  "Property": "Revenue"
+                  "Property": "Known Customer Revenue"
                 }
               },
-              "queryRef": "Sales.Revenue",
-              "nativeQueryRef": "Revenue"
+              "queryRef": "Sales.Known Customer Revenue",
+              "nativeQueryRef": "Known Customer Revenue",
+              "displayName": "Revenue"
             },
             {
               "field": {
@@ -74,7 +76,23 @@
                 }
               },
               "queryRef": "Sales.% of Customer Revenue",
-              "nativeQueryRef": "% of Customer Revenue"
+              "nativeQueryRef": "% of Customer Revenue",
+              "displayName": "Share of revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue per Customer"
+                }
+              },
+              "queryRef": "Sales.Revenue per Customer",
+              "nativeQueryRef": "Revenue per Customer",
+              "displayName": "Per customer"
             }
           ]
         }
@@ -89,7 +107,7 @@
                     "Entity": "Sales"
                   }
                 },
-                "Property": "Revenue"
+                "Property": "Known Customer Revenue"
               }
             },
             "direction": "Descending"
@@ -98,27 +116,34 @@
         "isDefaultSort": false
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'RFM segments (customers with a Customer ID)'"
+                  "Value": "'RFM segments (snapshot 10 Dec 2011)'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "rfm_known_customers",
+        "name": "known_segments",
         "field": {
           "Column": {
             "Expression": {
@@ -134,7 +159,7 @@
           "Version": 2,
           "From": [
             {
-              "Name": "c",
+              "Name": "a",
               "Entity": "Customer",
               "Type": 0
             }
@@ -148,7 +173,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Source": "c"
+                            "Source": "a"
                           }
                         },
                         "Property": "RFM Segment"
@@ -173,6 +198,20 @@
                     [
                       {
                         "Literal": {
+                          "Value": "'Recent low spenders'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Needs attention'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
                           "Value": "'At risk: high value'"
                         }
                       }
@@ -188,20 +227,6 @@
                       {
                         "Literal": {
                           "Value": "'Lapsed'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Recent low spenders'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Needs attention'"
                         }
                       }
                     ]

@@ -3,8 +3,8 @@
 The project is in Power BI Project (PBIP) format: plain-text files that diff well in git.
 
 - `UKOnlineRetail.pbip` – open this file in Power BI Desktop
-- `UKOnlineRetail.SemanticModel/` – the model in TMDL: 6 tables, 8 relationships, 12 DAX measures
-- `UKOnlineRetail.Report/` – the report in PBIR: 2 pages, 10 visuals
+- `UKOnlineRetail.SemanticModel/` – the model in TMDL: 6 tables, 8 relationships, 26 DAX measures and a trading-year column
+- `UKOnlineRetail.Report/` – the report in PBIR: 4 pages (Overview, Products, Customers, Retention) and a custom theme
 
 The model and report files were generated as text. The model was checked by loading it into the Tabular Object Model and the report passed `pbi report validate`. The project was then opened from a fresh clone in Power BI Desktop (version 2.161). After a refresh, the KPI cards, the RFM matrix and the cohort heatmap showed the same figures as the SQL results. Steps 4–6 below are the checks to repeat on your machine.
 

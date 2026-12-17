@@ -1,0 +1,78 @@
+{
+  "name": "UK Online Retail",
+  "dataColors": ["#257DE0", "#F47230", "#00B894", "#F2A600", "#EE7FAC", "#008A17", "#6A4CE2", "#EC4647"],
+  "background": "#FFFFFF",
+  "foreground": "#191919",
+  "tableAccent": "#257DE0",
+  "good": "#008A17",
+  "neutral": "#F2A600",
+  "bad": "#EC4647",
+  "maximum": "#1757AC",
+  "center": "#7FB2EE",
+  "minimum": "#EEF5FD",
+  "textClasses": {
+    "callout": {"fontSize": 24, "fontFace": "Segoe UI Semibold", "color": "#191919"},
+    "title": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#191919"},
+    "header": {"fontSize": 11, "fontFace": "Segoe UI Semibold", "color": "#191919"},
+    "label": {"fontSize": 9, "fontFace": "Segoe UI", "color": "#666666"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+        "border": [{"show": true, "color": {"solid": {"color": "#E1E4E8"}}, "radius": 8, "width": 1}],
+        "dropShadow": [{"show": false}],
+        "padding": [{"top": 10, "bottom": 10, "left": 14, "right": 14}],
+        "title": [{"show": true, "fontColor": {"solid": {"color": "#191919"}}, "fontSize": 12, "fontFamily": "Segoe UI Semibold", "alignment": "left"}],
+        "subTitle": [{"show": false}],
+        "visualHeader": [{"show": true, "transparency": 0}],
+        "categoryAxis": [{"labelColor": {"solid": {"color": "#666666"}}, "fontSize": 9, "showAxisTitle": false, "gridlineShow": false}],
+        "valueAxis": [{"labelColor": {"solid": {"color": "#666666"}}, "fontSize": 9, "showAxisTitle": false, "gridlineShow": true, "gridlineColor": {"solid": {"color": "#E6E6E6"}}, "gridlineStyle": "solid", "gridlineThickness": 1}],
+        "legend": [{"labelColor": {"solid": {"color": "#666666"}}, "fontSize": 9, "position": "Top", "showTitle": false}],
+        "labels": [{"color": {"solid": {"color": "#444444"}}, "fontSize": 9}]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{"color": {"solid": {"color": "#F3F4F6"}}, "transparency": 0}],
+        "outspace": [{"color": {"solid": {"color": "#E9EBEE"}}, "transparency": 0}]
+      }
+    },
+    "textbox": {"*": {"background": [{"show": false}], "border": [{"show": false}], "title": [{"show": false}], "visualHeader": [{"show": false}], "padding": [{"top": 0, "bottom": 0, "left": 0, "right": 0}]}},
+    "shape": {"*": {"background": [{"show": false}], "border": [{"show": false}], "title": [{"show": false}], "visualHeader": [{"show": false}]}},
+    "pageNavigator": {"*": {"background": [{"show": false}], "border": [{"show": false}], "title": [{"show": false}], "visualHeader": [{"show": false}]}},
+    "card": {
+      "*": {
+        "labels": [{"color": {"solid": {"color": "#191919"}}, "fontSize": 22, "fontFamily": "Segoe UI Semibold", "labelDisplayUnits": 1}],
+        "categoryLabels": [{"show": true, "color": {"solid": {"color": "#666666"}}, "fontSize": 10, "fontFamily": "Segoe UI"}],
+        "title": [{"show": false}],
+        "visualHeader": [{"show": false}]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [{"show": true, "fontColor": {"solid": {"color": "#666666"}}, "textSize": 9, "fontFamily": "Segoe UI"}],
+        "items": [{"fontColor": {"solid": {"color": "#191919"}}, "textSize": 10, "background": {"solid": {"color": "#FFFFFF"}}}],
+        "title": [{"show": false}],
+        "visualHeader": [{"show": false}]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [{"fontColor": {"solid": {"color": "#191919"}}, "backColor": {"solid": {"color": "#F3F4F6"}}, "fontFamily": "Segoe UI Semibold", "fontSize": 9}],
+        "rowHeaders": [{"fontColor": {"solid": {"color": "#191919"}}, "fontSize": 9}],
+        "values": [{"fontColor": {"solid": {"color": "#191919"}}, "fontSize": 9}],
+        "total": [{"fontFamily": "Segoe UI Semibold", "fontSize": 9}],
+        "grid": [{"gridHorizontal": true, "gridHorizontalColor": {"solid": {"color": "#EEEEEE"}}, "gridVertical": false, "rowPadding": 3}]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{"fontColor": {"solid": {"color": "#191919"}}, "backColor": {"solid": {"color": "#F3F4F6"}}, "fontFamily": "Segoe UI Semibold", "fontSize": 9}],
+        "values": [{"fontColor": {"solid": {"color": "#191919"}}, "fontSize": 9}],
+        "grid": [{"gridHorizontal": true, "gridHorizontalColor": {"solid": {"color": "#EEEEEE"}}, "gridVertical": false, "rowPadding": 3}]
+      }
+    },
+    "lineChart": {"*": {"lineStyles": [{"strokeWidth": 2}]}}
+  }
+}
