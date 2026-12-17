@@ -6,7 +6,7 @@ The project is in Power BI Project (PBIP) format: plain-text files that diff wel
 - `UKOnlineRetail.SemanticModel/` – the model in TMDL: 6 tables, 8 relationships, 12 DAX measures
 - `UKOnlineRetail.Report/` – the report in PBIR: 2 pages, 10 visuals
 
-The model and report files were generated as text. The model was checked by loading it into the Tabular Object Model, and the report passed `pbi report validate`, but neither had been opened in Power BI Desktop when this was written. Steps 4–6 below are the checks to do on first open.
+The model and report files were generated as text. The model was checked by loading it into the Tabular Object Model and the report passed `pbi report validate`. The project was then opened from a fresh clone in Power BI Desktop (version 2.161). After a refresh, the KPI cards, the RFM matrix and the cohort heatmap showed the same figures as the SQL results. Steps 4–6 below are the checks to repeat on your machine.
 
 ## 1. Build the data (once)
 

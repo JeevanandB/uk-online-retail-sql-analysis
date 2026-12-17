@@ -60,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly revenue'"
+                  "Value": "'Monthly revenue (Dec 2011 is a part month, to 9 Dec)'"
                 }
               }
             }
