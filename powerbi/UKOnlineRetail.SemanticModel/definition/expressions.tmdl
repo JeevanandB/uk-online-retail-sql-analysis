@@ -1,0 +1,3 @@
+/// Full path to the data/model folder created by scripts/run_analysis.py, ending with a backslash.
+expression DataFolder = "C:\uk-online-retail-sql-analysis\data\model\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+

@@ -1,0 +1,69 @@
+/// One row per cancellation line (invoice starts with C), merchandise only. Source: fact_returns.
+table Returns
+
+	/// Value of genuine returns (order-entry corrections excluded).
+	measure 'Returned Value' = CALCULATE ( SUM ( Returns[Return Value] ), Returns[Is Order Correction] = FALSE () )
+		formatString: £#,0
+
+	/// Returned value as a share of revenue.
+	measure 'Return Rate' = DIVIDE ( [Returned Value], [Revenue] )
+		formatString: 0.00%
+
+	column 'Invoice No'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: invoice_no
+
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Country Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: country_key
+
+	column 'Return Quantity'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: return_quantity
+
+	column 'Return Value'
+		dataType: decimal
+		isHidden
+		formatString: £#,0.00
+		summarizeBy: none
+		sourceColumn: return_value
+
+	/// True when the cancellation reversed a whole sale within 24 hours; that sale was removed in data preparation.
+	column 'Is Order Correction'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_order_correction
+
+	partition Returns = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_returns.parquet")),
+				    Selected = Table.SelectColumns(Source, {"invoice_no", "date_key", "product_key", "customer_key", "country_key", "return_quantity", "return_value", "is_order_correction"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"invoice_no", type text}, {"date_key", Int64.Type}, {"product_key", Int64.Type}, {"customer_key", Int64.Type}, {"country_key", Int64.Type}, {"return_quantity", Int64.Type}, {"return_value", Currency.Type}, {"is_order_correction", type logical}})
+				in
+				    Typed
+

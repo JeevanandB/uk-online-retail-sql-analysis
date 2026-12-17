@@ -1,0 +1,86 @@
+/// One row per known customer, with cohort month and RFM scores (snapshot 10 Dec 2011).
+table Customer
+
+	/// Customer ID from the source data.
+	column 'Customer Key'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Main Country'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: main_country
+
+	column 'First Purchase Date'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: first_purchase_date
+
+	/// Month of the customer's first purchase.
+	column 'Cohort Month'
+		dataType: dateTime
+		formatString: yyyy-mm
+		summarizeBy: none
+		sourceColumn: first_purchase_month
+
+	column 'Last Purchase Date'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: last_purchase_date
+
+	column 'Recency Days'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: recency_days
+
+	/// Number of orders.
+	column Frequency
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: frequency
+
+	/// Total spend.
+	column Monetary
+		dataType: decimal
+		formatString: £#,0.00
+		summarizeBy: none
+		sourceColumn: monetary
+
+	column 'R Score'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: r_score
+
+	column 'F Score'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: f_score
+
+	column 'M Score'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: m_score
+
+	column 'FM Score'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: fm_score
+
+	column 'RFM Segment'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_customer.parquet")),
+				    Selected = Table.SelectColumns(Source, {"customer_key", "main_country", "first_purchase_date", "first_purchase_month", "last_purchase_date", "recency_days", "frequency", "monetary", "r_score", "f_score", "m_score", "fm_score", "rfm_segment"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"customer_key", Int64.Type}, {"main_country", type text}, {"first_purchase_date", type date}, {"first_purchase_month", type date}, {"last_purchase_date", type date}, {"recency_days", Int64.Type}, {"frequency", Int64.Type}, {"monetary", Currency.Type}, {"r_score", Int64.Type}, {"f_score", Int64.Type}, {"m_score", Int64.Type}, {"fm_score", Int64.Type}, {"rfm_segment", type text}})
+				in
+				    Typed
+

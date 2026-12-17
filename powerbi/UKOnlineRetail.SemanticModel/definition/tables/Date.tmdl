@@ -1,0 +1,77 @@
+/// One row per calendar day, 1 Dec 2009 to 9 Dec 2011.
+table Date
+	dataCategory: Time
+
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: date
+
+	column Year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column Quarter
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column 'Month No'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: month_no
+
+	column 'Month Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month No'
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column 'Year Month'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column 'Day of Week No'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: day_of_week_no
+
+	column 'Day of Week'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: day_of_week
+		sortByColumn: 'Day of Week No'
+
+	column 'Is Weekend'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_date.parquet")),
+				    Selected = Table.SelectColumns(Source, {"date_key", "date", "year", "quarter", "month_no", "month_name", "month_start", "year_month", "day_of_week_no", "day_of_week", "is_weekend"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"date_key", Int64.Type}, {"date", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"month_no", Int64.Type}, {"month_name", type text}, {"month_start", type date}, {"year_month", type text}, {"day_of_week_no", Int64.Type}, {"day_of_week", type text}, {"is_weekend", type logical}})
+				in
+				    Typed
+

@@ -1,0 +1,29 @@
+/// One row per stock code; description is the most frequently used one.
+table Product
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column 'Stock Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: stock_code
+
+	column Description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: description
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_product.parquet")),
+				    Selected = Table.SelectColumns(Source, {"product_key", "stock_code", "description"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"product_key", Int64.Type}, {"stock_code", type text}, {"description", type text}})
+				in
+				    Typed
+

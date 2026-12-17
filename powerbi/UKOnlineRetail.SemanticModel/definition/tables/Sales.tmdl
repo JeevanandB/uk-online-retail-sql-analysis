@@ -1,0 +1,126 @@
+/// One row per invoice line (cleaned merchandise sales). Source: sql/02_star_schema.sql fact_sales.
+table Sales
+
+	/// Quantity x unit price on cleaned merchandise lines, before returns.
+	measure Revenue = SUM ( Sales[Line Revenue] )
+		formatString: £#,0
+
+	/// Number of distinct invoices.
+	measure Orders = DISTINCTCOUNT ( Sales[Invoice No] )
+		formatString: #,0
+
+	/// Distinct known customers (sales without a Customer ID are not counted).
+	measure Customers = DISTINCTCOUNTNOBLANK ( Sales[Customer Key] )
+		formatString: #,0
+
+	/// Revenue divided by orders.
+	measure 'Average Order Value' = DIVIDE ( [Revenue], [Orders] )
+		formatString: £#,0.00
+
+	/// Units sold.
+	measure 'Units Sold' = SUM ( Sales[Quantity] )
+		formatString: #,0
+
+	/// Revenue in the previous calendar month.
+	measure 'Revenue Previous Month' = CALCULATE ( [Revenue], DATEADD ( 'Date'[Date], -1, MONTH ) )
+		formatString: £#,0
+
+	/// Month-on-month revenue growth.
+	measure 'Revenue MoM %' =
+			VAR CurrentRevenue = [Revenue]
+			VAR PreviousRevenue = [Revenue Previous Month]
+			RETURN
+			    DIVIDE ( CurrentRevenue - PreviousRevenue, PreviousRevenue )
+		formatString: 0.0%
+
+	/// Customers in the cohort (those buying in their first purchase month). Use with Customer[Cohort Month] on rows.
+	measure 'Cohort Size' =
+			CALCULATE (
+			    [Customers],
+			    REMOVEFILTERS ( 'Date' ),
+			    Sales[Months Since First Purchase] = 0
+			)
+		formatString: #,0
+
+	/// Share of the cohort buying in the given month since first purchase.
+	measure 'Retention %' = DIVIDE ( [Customers], [Cohort Size] )
+		formatString: 0.0%
+
+	/// Share of revenue from known customers (used in the RFM segment table).
+	measure '% of Customer Revenue' =
+			DIVIDE (
+			    [Revenue],
+			    CALCULATE ( [Revenue], REMOVEFILTERS ( Customer ), NOT ISBLANK ( Sales[Customer Key] ) )
+			)
+		formatString: 0.0%
+
+	column 'Invoice No'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: invoice_no
+
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column 'Invoice Hour'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: invoice_hour
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Country Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: country_key
+
+	column Quantity
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column 'Unit Price'
+		dataType: decimal
+		isHidden
+		formatString: £#,0.00
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column 'Line Revenue'
+		dataType: decimal
+		isHidden
+		formatString: £#,0.00
+		summarizeBy: none
+		sourceColumn: revenue
+
+	/// Whole months between the customer's first purchase month and this sale's month (blank for guest sales).
+	column 'Months Since First Purchase'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: months_since_first_purchase
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_sales.parquet")),
+				    Selected = Table.SelectColumns(Source, {"invoice_no", "date_key", "invoice_hour", "product_key", "customer_key", "country_key", "quantity", "unit_price", "revenue", "months_since_first_purchase"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"invoice_no", type text}, {"date_key", Int64.Type}, {"invoice_hour", Int64.Type}, {"product_key", Int64.Type}, {"customer_key", Int64.Type}, {"country_key", Int64.Type}, {"quantity", Int64.Type}, {"unit_price", Currency.Type}, {"revenue", Currency.Type}, {"months_since_first_purchase", Int64.Type}})
+				in
+				    Typed
+

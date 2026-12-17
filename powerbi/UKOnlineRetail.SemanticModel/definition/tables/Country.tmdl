@@ -1,0 +1,35 @@
+/// One row per country, with UK flag and region.
+table Country
+
+	column 'Country Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: country_key
+
+	column Country
+		dataType: string
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country
+
+	column 'Is UK'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_uk
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+
+	partition Country = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_country.parquet")),
+				    Selected = Table.SelectColumns(Source, {"country_key", "country", "is_uk", "region"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"country_key", Int64.Type}, {"country", type text}, {"is_uk", type logical}, {"region", type text}})
+				in
+				    Typed
+

@@ -1,0 +1,32 @@
+relationship 'Sales Date Key to Date'
+	fromColumn: Sales.'Date Key'
+	toColumn: Date.'Date Key'
+
+relationship 'Sales Product Key to Product'
+	fromColumn: Sales.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship 'Sales Customer Key to Customer'
+	fromColumn: Sales.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 'Sales Country Key to Country'
+	fromColumn: Sales.'Country Key'
+	toColumn: Country.'Country Key'
+
+relationship 'Returns Date Key to Date'
+	fromColumn: Returns.'Date Key'
+	toColumn: Date.'Date Key'
+
+relationship 'Returns Product Key to Product'
+	fromColumn: Returns.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship 'Returns Customer Key to Customer'
+	fromColumn: Returns.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 'Returns Country Key to Country'
+	fromColumn: Returns.'Country Key'
+	toColumn: Country.'Country Key'
+
