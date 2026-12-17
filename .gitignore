@@ -1,0 +1,20 @@
+# Data is downloaded and rebuilt locally (see README)
+data/raw/
+data/model/
+data/*.duckdb
+data/*.duckdb.wal
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Power BI Desktop local files
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+
+# OS / sync clients
+desktop.ini
+Thumbs.db
+.DS_Store
