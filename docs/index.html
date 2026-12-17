@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Online Retail: SQL Sales &amp; Customer Analysis</title>
+<meta name="description" content="SQL (DuckDB) and Power BI analysis of the public UCI Online Retail II dataset: revenue, products, customers, retention and returns.">
+<style>
+  :root {
+    --navy: #14213d;
+    --blue: #257de0;
+    --text: #191919;
+    --muted: #5f6368;
+    --line: #e1e4e8;
+    --page: #f3f4f6;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: var(--page);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 40px 24px 32px;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; }
+  header h1 { margin: 0 0 8px; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+  header p { margin: 0; color: #c8d1de; max-width: 760px; }
+  header nav { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  header nav a {
+    color: #fff; text-decoration: none; font-size: 14px;
+    padding: 6px 12px; border-radius: 6px; background: #22335a;
+  }
+  header nav a:hover { background: var(--blue); }
+  main { padding: 32px 24px 48px; }
+  section { margin-bottom: 44px; }
+  h2 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 18px; max-width: 820px; }
+  .note {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--blue);
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 36px; font-size: 15px;
+  }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 40px; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px; text-align: center;
+  }
+  .kpi .v { font-size: 26px; font-weight: 600; }
+  .kpi .l { color: var(--muted); font-size: 13px; }
+  ol.findings { padding-left: 20px; margin: 0; }
+  ol.findings li { margin-bottom: 12px; max-width: 900px; }
+  figure {
+    margin: 0 0 22px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 12px;
+  }
+  figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
+  figcaption { color: var(--muted); font-size: 14px; padding: 10px 4px 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  .grid figure { margin: 0; }
+  a { color: var(--blue); }
+  table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef0f3; font-weight: 600; }
+  footer { border-top: 1px solid var(--line); padding: 20px 24px 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>UK Online Retail: SQL Sales &amp; Customer Analysis</h1>
+    <p>Ten business questions answered in SQL (DuckDB) on two years of transactions from a UK online gift retailer, with a star-schema model and a Power BI report.</p>
+    <nav>
+      <a href="#findings">Key findings</a>
+      <a href="#dashboard">Power BI dashboard</a>
+      <a href="#charts">SQL charts</a>
+      <a href="#method">How it was built</a>
+      <a href="https://github.com/JeevanandB/uk-online-retail-sql-analysis">Code on GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="note"><strong>Data:</strong> the public <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">UCI Online Retail II dataset</a> (CC BY 4.0), December 2009 to December 2011. It is not data from any employer. Every figure on this page comes from a query result in the repository.</p>
+
+  <div class="kpis" aria-label="Headline figures">
+    <div class="kpi"><div class="v">£19,254,950</div><div class="l">Revenue</div></div>
+    <div class="kpi"><div class="v">39,393</div><div class="l">Orders</div></div>
+    <div class="kpi"><div class="v">5,851</div><div class="l">Customers</div></div>
+    <div class="kpi"><div class="v">£488.79</div><div class="l">Average order value</div></div>
+    <div class="kpi"><div class="v">1.9%</div><div class="l">Return rate</div></div>
+  </div>
+
+  <section id="findings">
+    <h2>Key findings</h2>
+    <p class="lead">Revenue is quantity × unit price (GBP) on cleaned merchandise lines, before returns.</p>
+    <ol class="findings">
+      <li><strong>Revenue was almost flat, but orders got bigger.</strong> Between the two full trading years (December to November) revenue went from £9,338,039.92 to £9,471,427.05 (+1.4%). Orders fell from 19,684 to 18,897 while average order value rose from £474.40 to £501.21. Both years peak in November.</li>
+      <li><strong>A fifth of the range earns most of the money.</strong> The top 20% of products (944 of 4,720) drive 77.7% of revenue.</li>
+      <li><strong>Revenue depends on a small group of customers.</strong> RFM "Champions" are 26.4% of customers but 71.7% of customer revenue, and the top 1% of customers (59) produce 31.3%.</li>
+      <li><strong>Customers who come back carry the business.</strong> Returning customers produce 86.0% of customer revenue, yet only 20.9% of a new cohort buys again the following month and 18.4% are buying in month 12.</li>
+      <li><strong>Returns are low overall but concentrated.</strong> Genuine returns cost £365,253.05 (1.9% of sales value), while some products, such as SMALL FAIRY CAKE FRIDGE MAGNETS, lose 53.0% of their sales value to returns.</li>
+    </ol>
+  </section>
+
+  <section id="dashboard">
+    <h2>Power BI dashboard</h2>
+    <p class="lead">A Power BI project built on the same star-schema model, with explicit DAX measures and filters for trading year and region. These are screenshots; the project files are in <a href="https://github.com/JeevanandB/uk-online-retail-sql-analysis/tree/main/powerbi"><code>powerbi/</code></a>.</p>
+    <figure>
+      <a href="img/powerbi_overview.png"><img src="img/powerbi_overview.png" alt="Power BI overview page: KPI cards, monthly revenue, revenue by region, average order value, revenue by weekday and top international markets"></a>
+      <figcaption>Overview: headline figures, monthly revenue and order value, revenue by region, weekday and top international markets.</figcaption>
+    </figure>
+    <figure>
+      <a href="img/powerbi_products.png"><img src="img/powerbi_products.png" alt="Power BI products page: top 10 products by revenue and by units, and products with the highest returned value"></a>
+      <figcaption>Products: the top 10 by revenue and by units, the top-20% revenue share, and the 15 products with the highest returned value.</figcaption>
+    </figure>
+    <figure>
+      <a href="img/powerbi_retention.png"><img src="img/powerbi_retention.png" alt="Power BI retention page: retention cards, cohort heatmap, retention curve and new customers per month"></a>
+      <figcaption>Retention: share of each monthly cohort buying again, the average retention curve and new customers per month.</figcaption>
+    </figure>
+  </section>
+
+  <section id="charts">
+    <h2>SQL result charts</h2>
+    <p class="lead">Drawn with matplotlib directly from the CSV outputs of the SQL queries.</p>
+    <div class="grid">
+      <figure><a href="img/01_monthly_revenue.png"><img src="img/01_monthly_revenue.png" alt="Monthly revenue for the two trading years"></a><figcaption>Monthly revenue by trading year (Q1)</figcaption></figure>
+      <figure><a href="img/02_pareto_products.png"><img src="img/02_pareto_products.png" alt="Cumulative revenue share by product rank"></a><figcaption>Product revenue concentration (Q2)</figcaption></figure>
+      <figure><a href="img/03_international_markets.png"><img src="img/03_international_markets.png" alt="Revenue by international market"></a><figcaption>International markets (Q3)</figcaption></figure>
+      <figure><a href="img/05_cohort_retention.png"><img src="img/05_cohort_retention.png" alt="Cohort retention heatmap"></a><figcaption>Monthly cohort retention (Q5)</figcaption></figure>
+      <figure><a href="img/06_rfm_segments.png"><img src="img/06_rfm_segments.png" alt="Customers and revenue by RFM segment"></a><figcaption>RFM segments (Q6)</figcaption></figure>
+      <figure><a href="img/09_orders_day_hour.png"><img src="img/09_orders_day_hour.png" alt="Orders by day of week and hour"></a><figcaption>Orders by day and hour (Q9)</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>How it was built</h2>
+    <table>
+      <tr><th>Step</th><th>What it does</th></tr>
+      <tr><td>Data preparation</td><td>SQL in DuckDB removes duplicate and overlapping rows, moves cancellations to a returns table, drops non-merchandise lines and order-entry corrections: 1,067,371 raw rows become 1,002,026 clean sales lines.</td></tr>
+      <tr><td>Star-schema model</td><td>Two fact tables (sales, returns) and four dimensions (date, product, customer, country), shared by the SQL questions and Power BI.</td></tr>
+      <tr><td>Ten business questions</td><td>One SQL file each, using CTEs and window functions (LAG, RANK, NTILE, running totals): trends, product Pareto, markets, new vs returning customers, cohort retention, RFM, returns, products bought together, timing and customer lifetime value.</td></tr>
+      <tr><td>Power BI</td><td>PBIP project with a TMDL semantic model and 26 explicit DAX measures; the report figures match the SQL results.</td></tr>
+      <tr><td>Reproducible</td><td>Three commands download the data and rebuild every result and chart: <code>pip install -r requirements.txt</code>, <code>python scripts/download_data.py</code>, <code>python scripts/run_analysis.py</code>.</td></tr>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Jeevanand Balasubrahmanya · <a href="https://github.com/JeevanandB">GitHub</a> ·
+    Data: Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5CG6D">https://doi.org/10.24432/C5CG6D</a> (CC BY 4.0).
+  </div>
+</footer>
+</body>
+</html>

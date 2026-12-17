@@ -22,10 +22,20 @@ All figures come from the CSV files in [`results/`](results/), produced by the S
 | ![RFM segments](results/charts/06_rfm_segments.png) | ![Pareto](results/charts/02_pareto_products.png) |
 | ![International markets](results/charts/03_international_markets.png) | ![Orders by day and hour](results/charts/09_orders_day_hour.png) |
 
-<!-- Power BI screenshot: save docs/screenshots/powerbi_overview.png after opening the report (see powerbi/BUILD_POWERBI.md), then add:
-![Power BI overview](docs/screenshots/powerbi_overview.png) -->
+**Live page:** <https://jeevanandb.github.io/uk-online-retail-sql-analysis/> (findings, dashboard screenshots and charts).
 
-The Power BI report ([`powerbi/`](powerbi/)) has KPI cards (Revenue, Orders, Customers, AOV, Return rate), the monthly trend, an RFM segment table and a cohort retention heatmap, all built on explicit DAX measures.
+![Power BI report, overview page](results/charts/powerbi_overview.png)
+
+| Products | Retention |
+|---|---|
+| ![Power BI products page](results/charts/powerbi_products.png) | ![Power BI retention page](results/charts/powerbi_retention.png) |
+
+The Power BI report ([`powerbi/`](powerbi/)) has four pages, all built on explicit DAX measures and filterable by trading year and region:
+
+- **Overview:** KPI cards (revenue, orders, customers, average order value, return rate), monthly revenue and order value, revenue by region, weekday and top international markets.
+- **Products:** top 10 products by revenue and by units, the revenue share of the top 20% of products, and the products with the highest returned value.
+- **Customers:** new vs returning customers per month, RFM segments, the top 1% share of revenue and an orders heatmap by day and hour.
+- **Retention:** the cohort heatmap, a retention curve for months 1 to 12, and month 1, 3, 6 and 12 retention cards that use the same cohort rule as the SQL.
 
 ## The ten questions
 
@@ -122,6 +132,7 @@ uk-online-retail-sql-analysis/
 │   └── make_charts.py               draws the charts from results/*.csv
 ├── results/                         one CSV per query output, plus charts/
 ├── powerbi/                         PBIP project and BUILD_POWERBI.md
+├── docs/                            GitHub Pages site (index.html and images)
 ├── data/                            created locally, not in git
 └── requirements.txt
 ```
