@@ -1,0 +1,8 @@
+day_of_week,revenue,pct_of_revenue,orders,trading_days,days_in_period,revenue_per_trading_day
+Monday,3388263.4,17.6,6217,94,105,36045.36
+Tuesday,3785889.48,19.7,7123,104,106,36402.78
+Wednesday,3368113.14,17.5,7094,104,106,32385.7
+Thursday,3973380.34,20.6,8143,103,106,38576.51
+Friday,2950095.25,15.3,5969,99,106,29798.94
+Saturday,9803.05,0.1,30,1,105,9803.05
+Sunday,1779405.57,9.2,4817,99,105,17973.79

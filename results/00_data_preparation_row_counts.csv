@@ -1,0 +1,12 @@
+step_no,step,rows_remaining,rows_removed
+0,Raw rows (both Excel sheets),1067371,
+1,Remove 1-9 Dec 2010 rows repeated across both sheets,1044848,22523
+2,Remove exact duplicate rows,1033036,11812
+3,"Move cancellations (invoice starts ""C"") to returns table",1013932,19104
+4,"Remove bad-debt adjustments (invoice starts ""A"")",1013926,6
+5,"Remove non-merchandise codes (postage, fees, manual, vouchers)",1009320,4606
+6,Remove zero/negative quantities and prices,1003357,5963
+7,Remove sales cancelled in full within 24 hours (order-entry corrections),1002026,1331
+8,Of which: rows with a Customer ID (used for customer analysis),775265,
+9,Returns table: merchandise cancellation lines,17915,
+10,Of which: genuine returns (excluding order-entry corrections),16584,

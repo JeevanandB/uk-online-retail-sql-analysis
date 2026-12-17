@@ -1,0 +1,2 @@
+customers,mean_clv,p25_clv,median_clv,p75_clv,p90_clv,p99_clv,max_clv,one_order_customers_pct
+5851,2850.74,338.14,853.88,2231.73,5345.55,26781.78,579704.64,27.7

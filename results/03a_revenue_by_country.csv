@@ -1,0 +1,44 @@
+rank,country,region,revenue,pct_of_total_revenue,orders,customers,avg_order_value,revenue_per_customer
+1,United Kingdom,United Kingdom,16425327.3,85.3,36085,5334,455.18,2608.38
+2,EIRE,Europe (excl. UK),614228.72,3.19,578,3,1062.68,192480.21
+3,Netherlands,Europe (excl. UK),549773.41,2.86,216,22,2545.25,24989.7
+4,Germany,Europe (excl. UK),383169.1,1.99,753,107,508.86,3581.02
+5,France,Europe (excl. UK),309853.49,1.61,595,93,520.76,3313.62
+6,Australia,Rest of world,167498.41,0.87,86,15,1947.66,11166.56
+7,Spain,Europe (excl. UK),97766.75,0.51,144,38,678.94,2572.81
+8,Switzerland,Europe (excl. UK),93629.44,0.49,82,22,1141.82,4227.54
+9,Sweden,Europe (excl. UK),86081.14,0.45,98,19,878.38,4516.17
+10,Denmark,Europe (excl. UK),67422.69,0.35,42,12,1605.3,5618.56
+11,Belgium,Europe (excl. UK),56993.17,0.3,143,29,398.55,1965.28
+12,Portugal,Europe (excl. UK),47214.02,0.25,84,22,562.07,2112.97
+13,Channel Islands,Europe (excl. UK),43145.33,0.22,53,13,814.06,3318.87
+14,Japan,Rest of world,42837.55,0.22,27,10,1586.58,4283.76
+15,Norway,Europe (excl. UK),38575.36,0.2,39,12,989.11,3214.61
+16,Italy,Europe (excl. UK),28937.5,0.15,59,17,490.47,1702.21
+17,Finland,Europe (excl. UK),25180.1,0.13,54,13,466.3,1936.93
+18,Cyprus,Europe (excl. UK),24234.21,0.13,34,11,712.77,2203.11
+19,Austria,Europe (excl. UK),20207.01,0.1,39,13,518.13,1554.39
+20,Greece,Europe (excl. UK),18711.19,0.1,18,5,1039.51,3742.24
+21,Hong Kong,Rest of world,13666.45,0.07,9,0,1518.49,
+22,Singapore,Rest of world,13158.16,0.07,8,1,1644.77,13158.16
+23,Israel,Rest of world,11328.81,0.06,10,4,1132.88,2603.81
+24,Unspecified,Unspecified,10927.16,0.06,24,6,455.3,1434.56
+25,United Arab Emirates,Rest of world,10235.07,0.05,12,4,852.92,2214.76
+26,Poland,Europe (excl. UK),10045.69,0.05,27,6,372.06,1674.28
+27,USA,Rest of world,7920.01,0.04,16,8,495.0,990.0
+28,Iceland,Europe (excl. UK),4921.53,0.03,8,1,615.19,4921.53
+29,Lithuania,Europe (excl. UK),4892.68,0.03,6,1,815.45,4892.68
+30,Malta,Europe (excl. UK),4757.34,0.02,7,2,679.62,2378.67
+31,Canada,Rest of world,4332.1,0.02,7,5,618.87,866.42
+32,RSA,Rest of world,3369.03,0.02,3,2,1123.01,966.87
+33,Bahrain,Rest of world,3109.79,0.02,10,2,310.98,677.18
+34,Thailand,Rest of world,3070.54,0.02,2,1,1535.27,3070.54
+35,Lebanon,Rest of world,1905.58,0.01,2,1,952.79,1693.88
+36,Brazil,Rest of world,1411.87,0.01,2,2,705.93,705.93
+37,Bermuda,Rest of world,1253.14,0.01,1,0,1253.14,
+38,European Community,Europe (excl. UK),1159.25,0.01,3,1,386.42,1159.25
+39,Korea,Rest of world,1118.51,0.01,2,2,559.25,559.25
+40,Czech Republic,Europe (excl. UK),786.74,0.0,2,1,393.37,786.74
+41,West Indies,Rest of world,536.41,0.0,1,1,536.41,536.41
+42,Saudi Arabia,Rest of world,145.92,0.0,1,1,145.92,145.92
+43,Nigeria,Rest of world,112.57,0.0,1,1,112.57,112.57
